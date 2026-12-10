@@ -27,6 +27,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final int completed = topics.where((item) => item['done'] == true).length;
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Scaffold(
@@ -35,26 +37,47 @@ class MyApp extends StatelessWidget {
         ),
         body: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.all(12),
-              child: Text(
-                '$studentId - $studentName',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              child: Column(
+                children: [
+                  const Text(
+                    '$studentId - $studentName',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text('$completed dari ${topics.length} topik selesai'),
+                ],
               ),
             ),
             Expanded(
-              child: ListView.builder(
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(vertical: 8),
                 itemCount: topics.length,
+                separatorBuilder: (context, index) => const SizedBox(height: 4),
                 itemBuilder: (context, index) {
                   final item = topics[index];
-                  return ListTile(
-                    leading: Icon(
-                      item['done'] == true
-                          ? Icons.check_circle
-                          : Icons.circle_outlined,
+                  final bool isDone = item['done'] == true;
+                  return Card(
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
                     ),
-                    title: Text(item['title'] as String),
-                    subtitle: Text(item['subtitle'] as String),
+                    child: ListTile(
+                      leading: Icon(
+                        isDone ? Icons.check_circle : Icons.schedule,
+                        color: isDone ? Colors.green : Colors.orange,
+                      ),
+                      title: Text(item['title'] as String),
+                      subtitle: Text(item['subtitle'] as String),
+                      trailing: Text(
+                        isDone ? 'Selesai' : 'Belum',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          color: isDone ? Colors.green : Colors.orange,
+                        ),
+                      ),
+                    ),
                   );
                 },
               ),
