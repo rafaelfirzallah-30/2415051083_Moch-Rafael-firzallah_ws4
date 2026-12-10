@@ -43,10 +43,47 @@ class MyApp extends StatelessWidget {
                     Text('Mobile Programming Student'),
                   ],
                 ),
-                SizedBox(height: 8),
-                Text(
-                  'Minat: Membangun aplikasi mobile lintas platform yang responsif dengan Flutter.',
-                  textAlign: TextAlign.center,
+                SizedBox(height: 24),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Column(
+                      children: [
+                        Text(
+                          '8',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text('Widget'),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text(
+                          '4',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text('Layout'),
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Text(
+                          '1',
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text('State'),
+                      ],
+                    ),
+                  ],
                 ),
               ],
             ),
