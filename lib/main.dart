@@ -19,10 +19,23 @@ class MyApp extends StatelessWidget {
           title: const Text('Flutter UI Fundamentals'),
         ),
         body: const Center(
-          child: Text(
-            '$studentId\n$studentName',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                '$studentId - $studentName',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 12),
+              Text(
+                'Belajar Widget Tree',
+                style: TextStyle(fontSize: 16),
+              ),
+              SizedBox(height: 12),
+              Icon(Icons.widgets, size: 48, color: Colors.blue),
+            ],
           ),
         ),
       ),
