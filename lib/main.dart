@@ -18,33 +18,47 @@ class MyApp extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Flutter UI Fundamentals'),
         ),
-        body: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircleAvatar(
-                  radius: 46,
-                  backgroundImage: AssetImage('assets/images/profile.jpg'),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Card(
+                elevation: 2,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      const CircleAvatar(
+                        radius: 42,
+                        backgroundImage: AssetImage('assets/images/profile.jpg'),
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        studentName,
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      const Text('NIM: $studentId'),
+                      const SizedBox(height: 8),
+                      const Text('Flutter UI Fundamentals - Pertemuan 4'),
+                    ],
+                  ),
                 ),
-                SizedBox(height: 12),
-                Text(
-                  studentName,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: Colors.blue.shade50,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.blue.shade200),
                 ),
-                Text(studentId, style: TextStyle(fontSize: 16)),
-                SizedBox(height: 8),
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.phone_android, color: Colors.blue),
-                    SizedBox(width: 8),
-                    Text('Mobile Programming Student'),
-                  ],
-                ),
-                SizedBox(height: 24),
-                Row(
+                child: const Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Column(
@@ -85,8 +99,8 @@ class MyApp extends StatelessWidget {
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
