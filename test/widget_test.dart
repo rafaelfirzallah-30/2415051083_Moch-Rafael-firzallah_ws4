@@ -14,9 +14,12 @@ void main() {
     expect(find.textContaining('Moch Rafael Firzallah'), findsWidgets);
     expect(find.text('Git & GitHub'), findsOneWidget);
 
-    await tester.scrollUntilVisible(find.byType(TextField), 200);
+    await tester.scrollUntilVisible(
+      find.text('Simpan Catatan'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.enterText(find.byType(TextField), 'Latihan widget selesai');
-    await tester.scrollUntilVisible(find.text('Simpan Catatan'), 100);
     await tester.tap(find.text('Simpan Catatan'));
     await tester.pump();
 
