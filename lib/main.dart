@@ -5,11 +5,21 @@ import 'package:flutter/services.dart' show rootBundle;
 const String studentName = 'Moch Rafael Firzallah';
 const String studentId = '2415051083';
 
-Future<Map<String, dynamic>> loadStudentData() async {
-  final jsonString = await rootBundle.loadString(
-    'assets/data/student_data.json',
-  );
-  return jsonDecode(jsonString) as Map<String, dynamic>;
+Future<Map<String, dynamic>> loadStudentData({
+  String assetPath = 'assets/data/student_data.json',
+}) async {
+  try {
+    final jsonString = await rootBundle.loadString(assetPath);
+    final decoded = jsonDecode(jsonString);
+    if (decoded is! Map<String, dynamic>) {
+      throw const FormatException('Struktur root JSON harus berupa objek.');
+    }
+    return decoded;
+  } on FormatException catch (e) {
+    throw Exception('Format JSON tidak valid: ${e.message}');
+  } catch (e) {
+    throw Exception('Asset JSON tidak dapat dimuat ($assetPath): $e');
+  }
 }
 
 void main() {
@@ -68,9 +78,30 @@ class _DashboardPageState extends State<DashboardPage> {
               return Center(
                 child: Padding(
                   padding: const EdgeInsets.all(24),
-                  child: Text(
-                    'Gagal memuat data: ${snapshot.error}',
-                    textAlign: TextAlign.center,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.error_outline,
+                        color: Colors.red,
+                        size: 48,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        'Gagal memuat data: ${snapshot.error}',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            studentFuture = loadStudentData();
+                          });
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Coba Lagi'),
+                      ),
+                    ],
                   ),
                 ),
               );
@@ -141,10 +172,24 @@ class _DashboardPageState extends State<DashboardPage> {
                 const SizedBox(height: 16),
                 const LearningNoteCard(),
                 const SizedBox(height: 12),
-                const Text(
-                  'Data list dimuat dari JSON statik',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.black54, fontSize: 12),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade100,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.info_outline, size: 18, color: Colors.black54),
+                      SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          '$studentId - $studentName • Data list dimuat dari JSON statik tanpa overflow',
+                          style: TextStyle(color: Colors.black54, fontSize: 12),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ],
             );
@@ -187,30 +232,32 @@ class IdentityCard extends StatelessWidget {
               backgroundImage: AssetImage('assets/images/profile.jpg'),
             ),
             const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'NIM: $nim',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 15,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'NIM: $nim',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  'Nama: $name',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
+                  const SizedBox(height: 2),
+                  Text(
+                    'Nama: $name',
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '$program • $semester',
-                  style: const TextStyle(color: Colors.black54, fontSize: 13),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    '$program • $semester',
+                    style: const TextStyle(color: Colors.black54, fontSize: 13),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

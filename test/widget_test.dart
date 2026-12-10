@@ -13,5 +13,12 @@ void main() {
     expect(find.textContaining('2415051083'), findsWidgets);
     expect(find.textContaining('Moch Rafael Firzallah'), findsWidgets);
     expect(find.text('Git & GitHub'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'Latihan widget selesai');
+    await tester.ensureVisible(find.text('Simpan Catatan'));
+    await tester.tap(find.text('Simpan Catatan'));
+    await tester.pump();
+
+    expect(find.text('Latihan widget selesai'), findsWidgets);
   });
 }
